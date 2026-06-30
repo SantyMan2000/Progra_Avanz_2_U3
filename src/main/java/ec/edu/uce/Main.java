@@ -22,7 +22,12 @@ public class Main {
     @Override
         public int run(String... args){
 
+            String nombreHilo = Thread.currentThread().getName();
+            System.err.println("nombre del hilo main:" + nombreHilo);
+            System.err.println("ID" + Thread.currentThread().threadId());
+
             System.out.println("Prueba nuevo proyecto");
+
             Factura factura = new Factura();
             factura.setFecha(LocalDate.of(2016, 10, 2));
             factura.setNumero("0001-222");
@@ -32,7 +37,7 @@ public class Main {
          
             this.facturaService.guardar(factura);
            
-            Factura fact = this.facturaService.buscarporId(1);
+           // Factura fact = this.facturaService.buscarPorId(1);
             //System.out.println(fact.getNumero());
 
 
