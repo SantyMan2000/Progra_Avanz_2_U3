@@ -3,6 +3,7 @@ package ec.edu.uce;
 import java.time.LocalDate;
 
 import ec.edu.uce.application.service.FacturaService;
+import ec.edu.uce.application.service.FacturaServiceParalelo;
 import ec.edu.uce.domain.model.Factura;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -18,6 +19,8 @@ public class Main {
     public static class App implements QuarkusApplication{
         @Inject
         private FacturaService facturaService;
+        @Inject
+        private FacturaServiceParalelo facturaServiceParalelo;
 
     @Override
         public int run(String... args){
@@ -32,7 +35,7 @@ public class Main {
             factura.setFecha(LocalDate.of(2016, 10, 2));
             factura.setNumero("0001-222");
             factura.setRuc("21212122");
-
+            this.facturaServiceParalelo.guardar(factura);
 
          
             this.facturaService.guardar(factura);

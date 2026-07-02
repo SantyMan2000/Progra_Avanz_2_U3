@@ -1,6 +1,8 @@
 package ec.edu.uce.application.service;
  
 import java.time.LocalDateTime;
+
+import ec.edu.uce.application.service.interceptores.MedirTiempo;
 import ec.edu.uce.domain.model.Factura;
 import ec.edu.uce.domain.model.Mail;
 import ec.edu.uce.domain.model.Reporte;
@@ -21,7 +23,7 @@ public class FacturaService {
  
     @Inject
     private MailService mailService;
- 
+    @MedirTiempo
     public void guardar(Factura factura) {
  
         this.facturaRepository.persist(factura);
