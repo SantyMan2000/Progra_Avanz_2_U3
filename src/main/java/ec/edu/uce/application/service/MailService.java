@@ -2,6 +2,7 @@ package ec.edu.uce.application.service;
  
 import ec.edu.uce.application.service.interceptores.MedirTiempo;
 import ec.edu.uce.domain.model.Mail;
+import ec.edu.uce.domain.model.Reporte;
 import ec.edu.uce.infraestructure.repository.MailRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;

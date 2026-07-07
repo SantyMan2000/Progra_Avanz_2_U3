@@ -1,6 +1,7 @@
 package ec.edu.uce.application.service;
 
 import java.time.LocalDateTime;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -17,7 +18,7 @@ import jakarta.transaction.Transactional;
 @Transactional
 @ApplicationScoped
 
-public class FacturaServiceParalelo {
+public class FacturaServiceParalelo  {
 
 
     @Inject
@@ -27,10 +28,16 @@ public class FacturaServiceParalelo {
     private ReporteService reporteService;
 
     @Inject
+    private ReporteServiceTarea reporteServiceTarea;
+
+    @Inject
     private MailService mailService;
 
+    @Inject
+    private MailServiceTarea mailServiceTarea;
+
       @MedirTiempo
-    public void guardar(Factura factura) {
+    public void guardar(Factura factura) throws InterruptedException, ExecutionException {
         String nombreHiloString = Thread.currentThread().getName();
         System.out.println("nombre de hilo FacturaService" + nombreHiloString);
         System.out.println("ID" +Thread.currentThread().threadId());
@@ -44,9 +51,11 @@ public class FacturaServiceParalelo {
         repo.setTitulo("Reporte de Facturación");
         repo.setDescripcion("Generación automática de reporte");
         repo.setFecha(LocalDateTime.now());
-        ReporteServiceTarea reporteTarea = new ReporteServiceTarea(repo,reporteService);
-        Future<?> reporteFuture = executorService.submit(reporteTarea);
+       // ReporteServiceTarea reporteTarea = new ReporteServiceTarea(repo,reporteService);
+       this.reporteServiceTarea.setReporte(repo);
+        Future<?> reporteFuture = executorService.submit(reporteServiceTarea);
        // this.reporteService.guardar(repo);
+       
  
         Mail mail = new Mail();
         mail.setAsunto("Enviando el mail de Matrícula");
@@ -54,18 +63,17 @@ public class FacturaServiceParalelo {
         mail.setRemitente("sistema@uce.edu.ec");
         mail.setMensaje("Cuerpo del mensaje de la factura");
         mail.setFecha(LocalDateTime.of(2025, 5, 10, 18, 22));
-        MailServiceTarea mailTarea = new MailServiceTarea(mail,mailService);
-        Future<?> mailFuture = executorService.submit(mailTarea);
+       // MailServiceTarea mailTarea = new MailServiceTarea(mail);
+        Future<?> mailFuture = executorService.submit(mailServiceTarea);
+        
+
+        reporteFuture.get();
+        mailFuture.get();
         //this.mailService.guardar(mail);
 
         //cerrar el proceso de ejecucion indicando que no voy enviar mas tareas
        
-        try{
-            reporteFuture.get();
-            mailFuture.get();
-        }catch (Exception e){
-
-        }
+    
          executorService.shutdown();
     }
  

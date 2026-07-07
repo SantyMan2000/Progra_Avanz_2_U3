@@ -26,7 +26,8 @@ public class FacturaService {
     @MedirTiempo
     public void guardar(Factura factura) {
  
-        this.facturaRepository.persist(factura);
+       // this.facturaRepository.persist(factura);
+       this.facturaRepository.getEntityManager().merge(factura);
  
         Reporte repo = new Reporte();
         repo.setAutor("Santiago Saltos");
