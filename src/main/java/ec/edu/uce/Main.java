@@ -1,12 +1,16 @@
 package ec.edu.uce;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 import ec.edu.uce.application.service.FacturaService;
 import ec.edu.uce.application.service.FacturaServiceCompletaFuture;
 import ec.edu.uce.application.service.FacturaServiceParalelo;
+import ec.edu.uce.application.service.ReporteService;
 import ec.edu.uce.domain.model.Factura;
+import ec.edu.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -26,34 +30,30 @@ public class Main {
 
         @Inject
         private FacturaServiceCompletaFuture facturaServiceCompletaFuture;
+
+        @Inject
+        private ReporteService reporteService;
+
     @Override
-        public int run(String... args) throws InterruptedException, ExecutionException{
+        public int run(String... args) {
 
-            String nombreHilo = Thread.currentThread().getName();
-            System.err.println("nombre del hilo main:" + nombreHilo);
-            System.err.println("ID" + Thread.currentThread().threadId());
+            List<Reporte> lista = new ArrayList<>();
 
-            System.out.println("Prueba nuevo proyecto");
+             for(int i=0;i<10; i++){
+            Reporte r1 = new Reporte();
+            
+            r1.setDescripcion("texto prueba" +i);
+            lista.add(r1);
 
-            Factura factura = new Factura();
-            factura.setFecha(LocalDate.of(2016, 10, 2));
-            factura.setNumero("0001-222");
-            factura.setRuc("21212122");
-            this.facturaServiceParalelo.guardar(factura);
-
-         
+              }
+            this.reporteService.guardarListaReporte(lista);
+              return 0;
+            }    
            
 
-            this.facturaServiceCompletaFuture.guardar(factura);
 
             
-           
-           // Factura fact = this.facturaService.buscarPorId(1);
-            //System.out.println(fact.getNumero());
-
-
-            return 0;
         }
     }
 
-}
+
