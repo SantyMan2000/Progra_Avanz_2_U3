@@ -10,7 +10,7 @@ import jakarta.persistence.*;
 public class Producto extends PanacheEntityBase {
 
     @Id
-    @SequenceGenerator(name = "seq_producto_generador",sequenceName = "seq_producto",allocationSize = 1)
+    @SequenceGenerator(name = "seq_producto_generador",sequenceName = "seq_producto",allocationSize = 100)
     @GeneratedValue(
         strategy = GenerationType.SEQUENCE,
         generator = "seq_producto_generador")
